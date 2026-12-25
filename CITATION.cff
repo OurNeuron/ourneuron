@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Merci de citer ce cours si tu l'utilises."
+title: "OurNeuron : Deep Learning, de la théorie à la réalité"
+type: software
+authors:
+  - name: "Kiunda"
+license: MIT
+repository-code: "https://github.com/OurNeuron/ourneuron"
