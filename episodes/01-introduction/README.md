@@ -1,6 +1,6 @@
 # Épisode 01 : introduction
 
-**Une machine apprend-elle vraiment, ou se contente-t-elle de mémoriser ?** Vidéo à venir (2 min 36).
+**Une machine apprend-elle vraiment, ou se contente-t-elle de mémoriser ?** Vidéo (2 min 36) : [YouTube](https://youtube.com/shorts/XyZmsIKeo18) ou [TikTok](https://www.tiktok.com/@kiunda3/video/7723577406841277718).
 
 - **Avant de commencer :** aucune connaissance nécessaire pour lire. Savoir lancer un fichier Python aide.
 - **À la fin :** tu sauras ce que reçoit une machine, ce que veut dire « apprendre » et ce que sont les paramètres.
