@@ -11,7 +11,7 @@ Le deep learning, ou apprentissage profond, est une façon d'apprendre à une ma
 | N° | Question | Code | Vidéo |
 |---|---|---|---|
 | 01 | [Une machine apprend-elle, ou mémorise-t-elle ?](episodes/01-introduction/README.md) | Prêt | [YouTube](https://youtube.com/shorts/XyZmsIKeo18) · [TikTok](https://www.tiktok.com/@kiunda3/video/7723577406841277718) |
-| 02 | [Le perceptron : comment un neurone décide-t-il, et comment apprend-il ?](episodes/02-perceptron/README.md) | Prêt | À venir |
+| 02 | [Le perceptron : comment un neurone décide-t-il, et comment apprend-il ?](episodes/02-perceptron/README.md) | Prêt | [YouTube](https://youtu.be/hYzsgIuj3B4) · [TikTok](https://www.tiktok.com/@kiunda3/video/7725027821843664150) |
 
 Le numéro du dossier est celui de la vidéo. Le code de chaque épisode arrive en même temps qu'elle.
 

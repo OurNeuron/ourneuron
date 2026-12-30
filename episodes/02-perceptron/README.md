@@ -1,6 +1,6 @@
 # Épisode 02 : le perceptron
 
-**Comment un seul neurone décide-t-il, et comment apprend-il ?** Vidéo (13 min 06) : lien à venir.
+**Comment un seul neurone décide-t-il, et comment apprend-il ?** Vidéo (13 min 06) : [YouTube](https://youtu.be/hYzsgIuj3B4) ou [TikTok](https://www.tiktok.com/@kiunda3/video/7725027821843664150).
 
 - **Avant de commencer :** savoir additionner et multiplier. L'[épisode 01](../01-introduction/README.md) aide, sans être obligatoire.
 - **À la fin :** tu sauras lire l'équation d'un neurone, suivre son apprentissage à la main et dire où il se bloque.
