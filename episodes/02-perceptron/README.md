@@ -40,13 +40,13 @@ La même chose, pas à pas : [01_decision.ipynb](01_decision.ipynb), [02_apprent
 
 | Dans la vidéo | Ici |
 |---|---|
-| 01:22 · La mangue du marché | Les notes (4, 3) et (4, 1) de `01_decision.py`. |
-| 02:29 · « 4 plus 6 égale 10 » | La ligne `somme` de `01_decision.py`. |
-| 04:20 · « Allumé ou éteint » | La ligne `if somme > 0`. |
-| 06:06 · Le cahier de six exercices | La liste `mangues` de `02_apprentissage.py`. |
-| 06:46 · L’erreur et la correction | Les lignes `erreur`, `w1`, `w2` et `b`. |
-| 08:06 · Quatre, quatre, trois, aucune | Le résultat affiché par `02_apprentissage.py`. |
-| 08:45 · Une limite, puis une équipe | `03_trois_neurones.py`, avec la mangue (4, 5). |
+| 01:24 · La mangue du marché | Les notes (4, 3) et (4, 1) de `01_decision.py`. |
+| 02:52 · « 4 plus 6 égale 10 » | La ligne `somme` de `01_decision.py`. |
+| 04:26 · « Allumé ou éteint » | La ligne `if somme > 0`. |
+| 06:09 · Le cahier de six exercices | La liste `mangues` de `02_apprentissage.py`. |
+| 06:50 · L’erreur et la correction | Les lignes `erreur`, `w1`, `w2` et `b`. |
+| 08:09 · Quatre, quatre, trois, aucune | Le résultat affiché par `02_apprentissage.py`. |
+| 08:48 · Une limite, puis une équipe | `03_trois_neurones.py`, avec la mangue (4, 5). |
 
 ## Les fiches
 
