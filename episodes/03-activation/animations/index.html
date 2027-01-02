@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Épisode 03 : les animations des fonctions d’activation</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#101011;color:#E8E6DF;font:17px/1.5 "Ubuntu Sans",Ubuntu,"Noto Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:20px}
+#ecran{position:relative;height:min(88vh,1920px);aspect-ratio:9/16;max-width:100%;border-radius:14px;overflow:hidden;background:#101011}
+#ecran canvas{position:absolute;inset:0;width:100%!important;height:100%!important}#cadre{display:none}
+#note{position:absolute;left:8%;right:8%;top:42%;text-align:center;color:#C4DFFF}
+aside{width:min(400px,100%)}h1{font-size:1.35rem;margin:.2em 0}p{color:#C9C8C2}
+.b{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;color:#F2F5F7;background:#26292d;border:1px solid #6b747b;border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:#33383d}button:focus-visible,input:focus-visible{outline:3px solid #649CF0;outline-offset:2px}button[aria-current=true]{border-color:#649CF0;background:#22334f}
+input{width:100%;margin:14px 0 4px;accent-color:#649CF0}ol{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}ol button{width:100%;text-align:left;padding:6px 12px}
+</style><script src="donnees.js"></script></head><body>
+<div id="ecran"><canvas id="fond"></canvas><div id="cadre"></div><canvas id="dessin" role="img" aria-label="Animation du cours. Le texte parlé est dans TRANSCRIPTION.md."></canvas><div id="note" hidden>Ici, Kiunda parle face caméra.<br>Ce passage n’est que dans la vidéo.</div></div>
+<aside><h1>Épisode 03 : les fonctions d’activation</h1><p>Les animations de la vidéo, dessinées par ton navigateur à partir du code de ce dossier. Sans la voix ni la musique.</p>
+<div class="b"><button id="lire">Lire</button><button id="moins">− 5 s</button><button id="plus">+ 5 s</button></div>
+<input id="barre" type="range" min="0" step="0.1" aria-label="Position dans l’animation"><div id="temps" aria-live="off"></div><ol id="chap"></ol></aside>
+<script src="commun.js"></script><script src="objets.js"></script><script src="nature.js"></script><script src="scenes_fonctions.js"></script><script src="scenes_besoin.js"></script><script src="scenes.js"></script>
+<script>
+// Départ sur une image fixe : rien ne bouge avant un clic (utile aussi avec les animations réduites).
+let t = D.chapitres[1][0] + 1, joue = false, avant = 0; const id = n => document.getElementById(n), barre = id("barre"), h = s => `${Math.floor(s / 60)} min ${String(Math.floor(s % 60)).padStart(2, "0")}`; barre.max = FIN - .1;
+const montrer = () => { t = Math.max(0, Math.min(FIN - .1, t)); dessiner(t); barre.value = t; barre.setAttribute("aria-valuetext", h(t)); id("temps").textContent = `${h(t)} sur ${h(FIN)}`; id("note").hidden = !VIS.some(([a, b]) => t >= a && t <= b); let k = 0; D.chapitres.forEach(([d], i) => { if (t >= d - .4) k = i; }); [...id("chap").children].forEach((l, i) => l.firstChild.setAttribute("aria-current", i === k)); };
+const boucle = m => { if (!joue) return; t += Math.min(.1, (m - avant) / 1000); avant = m; if (t >= FIN - .1) basculer(); montrer(); requestAnimationFrame(boucle); };
+const basculer = () => { joue = !joue; id("lire").textContent = joue ? "Pause" : "Lire"; if (joue) { avant = performance.now(); requestAnimationFrame(boucle); } };
+D.chapitres.forEach(([d, nom]) => { const l = document.createElement("li"), b = document.createElement("button"); b.textContent = `${h(d)} · ${nom}`; b.onclick = () => { t = d + .6; montrer(); }; l.append(b); id("chap").append(l); });
+id("lire").onclick = basculer; id("moins").onclick = () => { t -= 5; montrer(); }; id("plus").onclick = () => { t += 5; montrer(); }; barre.oninput = () => { t = +barre.value; montrer(); }; montrer();
+</script></body></html>

@@ -61,6 +61,40 @@ class Episode02(unittest.TestCase):
         self.assertEqual(donnees["tours"][-1]["pas"][-1]["w"], [1, 1, -5])
 
 
+class Episode03(unittest.TestCase):
+    """Les nombres cités dans la vidéo, et le résultat annoncé dans le README."""
+    DOSSIER = RACINE / "episodes/03-activation"
+
+    def setUp(self):
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        r = subprocess.run([sys.executable, "-B", str(self.DOSSIER / "activations.py")], check=True, capture_output=True, encoding="utf-8", env=env, timeout=60)
+        self.sortie = r.stdout.rstrip()
+        self.lignes = self.sortie.splitlines()
+
+    def test_trois_mangues(self):
+        self.assertEqual([li.split()[-5:] for li in self.lignes[1:4]], [
+            ["3", "1", "0.95", "1.00", "3"], ["-1", "0", "0.27", "-0.76", "0"], ["-4", "0", "0.02", "-1.00", "0"]])
+
+    def test_la_ligne_tourne(self):
+        self.assertEqual([int(li.split()[-1]) for li in self.lignes[4:7]], [1, 3, 1])
+
+    def test_softmax(self):
+        self.assertEqual([li.split()[-1] for li in self.lignes[7:11]], ["11%", "83%", "4%", "2%"])
+
+    def test_erreur_et_perte(self):
+        self.assertEqual([li.split()[-1] for li in self.lignes[12:15]], ["0.0022", "0.0723", "0.0003"])
+        self.assertEqual(self.lignes[15], "perte : 0.025")
+
+    def test_resultat_du_readme(self):
+        self.assertIn(self.sortie, (self.DOSSIER / "README.md").read_text(encoding="utf-8"))
+
+    def test_animations_sans_donnees_du_visage(self):
+        texte = (self.DOSSIER / "animations/donnees.js").read_text(encoding="utf-8")
+        donnees = json.loads(texte.removeprefix("window.D=").rstrip().rstrip(";"))
+        self.assertEqual(donnees["suivi"], {})
+        self.assertEqual(len(donnees["chapitres"]), 12)
+
+
 class Fichiers(unittest.TestCase):
     def test_solutions(self):
         for script in sorted((RACINE / "episodes").glob("*/solutions.py")):
